@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Progress Bar</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        .progress-container {
+            width: 100%;
+            max-width: 600px;
+            height: 30px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background-color: green;
+            text-align: center;
+            color: white;
+            line-height: 30px;
+            transition: width 0.3s ease;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h3>Tạo thanh tiến trình progress bar</h3>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar">0%</div>
+    </div>
+
+    <button onclick="increase()">Tăng tiến trình</button>
+    <button onclick="decrease()">Giảm tiến trình</button>
+
+    <script>
+        let progress = 0;
+        const bar = document.getElementById("progressBar");
+
+        function updateProgress() {
+            bar.style.width = progress + "%";
+            bar.textContent = progress + "%";
+        }
+
+        function increase() {
+            if (progress < 100) {
+                progress += 10;
+                if (progress > 100) progress = 100;
+                updateProgress();
+            }
+        }
+
+        function decrease() {
+            if (progress > 0) {
+                progress -= 10;
+                if (progress < 0) progress = 0;
+                updateProgress();
+            }
+        }
+    </script>
+
+</body>
+</html>

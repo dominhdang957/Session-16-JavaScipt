@@ -1,0 +1,24 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+#login-form{
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    border: 2px solid black;
+    width: 300px;
+    padding: 30px;
+    gap: 10px;
+    margin: 20px;
+
+}
+.custome {
+    border-radius: 4px;
+    padding: 8px;
+}
+#btn-login {
+    padding: 8px;
+    border-radius: 8px;
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Phóng to ảnh</title>
+    <style>
+        body {
+            font-family: Arial;
+        }
+
+        .thumbnail {
+            width: 200px;
+            cursor: pointer;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .overlay img {
+            width: 500px;
+        }
+    </style>
+</head>
+<body>
+
+    <img src="https://picsum.photos/600" class="thumbnail" id="smallImg">
+
+    <div class="overlay" id="overlay">
+        <img src="https://picsum.photos/600" id="largeImg">
+    </div>
+
+    <script>
+        const smallImg = document.querySelector("#smallImg");
+        const overlay = document.querySelector("#overlay");
+
+        smallImg.addEventListener("click", () => {
+            overlay.style.display = "flex";
+        });
+
+        overlay.addEventListener("click", () => {
+            overlay.style.display = "none";
+        });
+    </script>
+
+</body>
+</html>

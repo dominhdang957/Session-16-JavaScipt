@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Tăng giảm font</title>
+    <style>
+        #text {
+            font-size: 20px;
+        }
+
+        button {
+            padding: 5px 10px;
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <p id="text">
+        Khi bấm nút +, kích thước chữ sẽ lớn hơn.
+        Khi bấm nút -, kích thước chữ sẽ nhỏ hơn.
+    </p>
+
+    <button id="increase">+</button>
+    <button id="decrease">-</button>
+
+    <script>
+        const text = document.querySelector("#text");
+        const increase = document.querySelector("#increase");
+        const decrease = document.querySelector("#decrease");
+
+        let currentSize = 20;
+
+        increase.addEventListener("click", () => {
+            currentSize += 2;
+            text.style.fontSize = currentSize + "px";
+        });
+
+        decrease.addEventListener("click", () => {
+            if (currentSize > 10) {
+                currentSize -= 2;
+                text.style.fontSize = currentSize + "px";
+            }
+        });
+    </script>
+
+</body>
+</html>

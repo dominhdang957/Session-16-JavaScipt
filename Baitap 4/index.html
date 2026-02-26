@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Kiểm tra Email</title>
+    <style>
+        .success {
+            color: green;
+        }
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+    <input type="text" id="emailInput">
+    <p id="result"></p>
+    <button id="checkBtn">check</button>
+
+    <script>
+        const emailInput = document.querySelector("#emailInput");
+        const checkBtn = document.querySelector("#checkBtn");
+        const result = document.querySelector("#result");
+
+        checkBtn.addEventListener("click", () => {
+            const emailValue = emailInput.value.trim();
+
+            const hasAt = emailValue.includes("@");
+            const isDotCom = emailValue.endsWith(".com");
+            const isDotVn = emailValue.endsWith(".vn");
+
+            if (hasAt && (isDotCom || isDotVn)) {
+                result.innerText = "email hợp lệ!";
+                result.className = "success";
+            } else {
+                result.innerText = "email không hợp lệ!";
+                result.className = "error";
+            }
+        });
+    </script>
+
+</body>
